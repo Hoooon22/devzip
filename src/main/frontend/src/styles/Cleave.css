@@ -1,0 +1,289 @@
+/* CLEAVE — 띄어 읽기가 가르는 이야기.
+   톤: 원고지(原稿紙) / 교정지 — 바랜 미색 종이에 청록 격자, 먹 글자. 띄어쓰기 ∨ 교정부호와
+       '확정' 글로우만 주홍(교정 붉은펜)으로. 색 배분 60-30-10:
+       미색 종이 바탕(주조 60) · 청록 격자 + 먹 글자(보조 30) · 주홍 ∨ 교정·확정(강조 10). */
+
+.cl-wrap {
+    --paper: #f1ece0;         /* 바랜 미색 원고지 */
+    --paper-2: #e8e1d1;
+    --ink: #22201b;           /* 먹 글자 */
+    --ink-soft: rgba(34, 32, 27, 0.52);
+    --grid: #3a7d78;          /* 청록 격자선 */
+    --grid-soft: rgba(58, 125, 120, 0.3);
+    --vermillion: #d2432e;    /* 교정 붉은펜 = ∨ 교정부호 · 확정 */
+
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 10px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    color: var(--ink);
+}
+
+[data-theme='dark'] .cl-wrap {
+    --paper: #171510;
+    --paper-2: #1f1c16;
+    --ink: #e9e3d4;
+    --ink-soft: rgba(233, 227, 212, 0.5);
+    --grid: #4f9e98;
+    --grid-soft: rgba(79, 158, 152, 0.32);
+    --vermillion: #ef6a52;
+}
+
+.cl-hint {
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    margin: 2px 0 0;
+    min-height: 1.1em;
+    text-align: center;
+}
+.cl-wrap[data-phase='play'] .cl-hint {
+    transition: color 0.2s ease;
+}
+
+/* ── 무대: 원고지 ─────────────────────────────── */
+.cl-stage {
+    width: min(94vw, 680px);
+    background: var(--paper);
+    border: 2px solid var(--grid);
+    box-shadow: 5px 5px 0 var(--grid-soft);
+    padding: 26px 20px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+/* 원고지 가로 괘선 느낌 */
+.cl-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(var(--grid-soft) 1px, transparent 1px) 0 0 / 100% 50%;
+    opacity: 0.4;
+    pointer-events: none;
+}
+.cl-stage.lit {
+    border-color: var(--vermillion);
+    box-shadow: 5px 5px 0 rgba(210, 67, 46, 0.26);
+}
+
+.cl-paper {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    row-gap: 10px;
+}
+
+/* 글자 칸 — 원고지 네모 한 칸 */
+.cl-cell {
+    flex: 0 0 auto;
+    width: clamp(38px, 10vw, 54px);
+    height: clamp(38px, 10vw, 54px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    font-weight: 600;
+    color: var(--ink);
+    border: 1px solid var(--grid-soft);
+    background: transparent;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.3s ease, text-shadow 0.3s ease, background 0.3s ease;
+}
+.cl-cell.lit {
+    color: var(--vermillion);
+    text-shadow: 0 0 1px rgba(210, 67, 46, 0.3);
+    background: rgba(210, 67, 46, 0.06);
+}
+
+/* 틈 — 누르면 띄워져 빈 칸이 생기고 ∨ 교정부호가 찍힌다 */
+.cl-gap {
+    flex: 0 0 auto;
+    width: 10px;
+    height: clamp(38px, 10vw, 54px);
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-tap-highlight-color: transparent;
+}
+.cl-gap::after {
+    /* 누를 수 있는 틈이라는 희미한 신호 */
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 46%;
+    background: var(--grid-soft);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.cl-gap:hover::after { opacity: 0.8; }
+.cl-gap:disabled { cursor: default; }
+.cl-gap:disabled:hover::after { opacity: 0; }
+
+.cl-gap .mark {
+    font-family: serif;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 700;
+    color: var(--vermillion);
+    transform: scale(0.1) rotate(-8deg);
+    opacity: 0;
+    transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    line-height: 1;
+    pointer-events: none;
+}
+/* 띄운 상태: 틈이 원고지 한 칸만큼 벌어지고 ∨ 가 찍힌다 */
+.cl-gap.spaced {
+    width: clamp(30px, 7.5vw, 44px);
+}
+.cl-gap.spaced .mark {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+}
+
+/* ── 확정된 읽기 ──────────────────────────────── */
+.cl-read {
+    width: min(94vw, 680px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    animation: clRise 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes clRise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+.cl-chunks {
+    display: inline-flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    font-size: clamp(1.1rem, 4vw, 1.4rem);
+    font-weight: 700;
+}
+.cl-chunk {
+    position: relative;
+    color: var(--ink);
+    padding-bottom: 3px;
+    border-bottom: 2px solid var(--vermillion);
+}
+.cl-gloss {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+}
+.cl-read.b-L .cl-chunk { border-bottom-color: var(--grid); }
+
+/* ── 도구 ─────────────────────────────────────── */
+.cl-tools {
+    width: min(94vw, 680px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+.cl-step {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+.cl-btn {
+    font-family: inherit;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: var(--paper-2);
+    border: 1.5px solid var(--grid);
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.2s ease, opacity 0.2s ease;
+    min-height: 40px;
+}
+.cl-btn:hover:not(:disabled) { background: var(--paper); transform: translateY(-1px); }
+.cl-btn:active:not(:disabled) { transform: translateY(1px); }
+.cl-btn:disabled { opacity: 0.4; cursor: default; }
+.cl-btn.big {
+    font-size: 0.92rem;
+    padding: 11px 24px;
+    border-color: var(--vermillion);
+    color: var(--vermillion);
+    font-weight: 700;
+}
+
+/* ── 누적 서사 ─────────────────────────────────── */
+.cl-trace {
+    width: min(94vw, 680px);
+    margin: 4px 0 0;
+    padding: 14px 18px 14px 40px;
+    list-style: decimal;
+    background: var(--paper);
+    border-left: 3px solid var(--grid);
+}
+.cl-trace li {
+    font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--ink);
+    padding: 3px 0;
+}
+.cl-trace li::marker { color: var(--ink-soft); font-size: 0.8em; }
+.cl-trace.final { border-left-color: var(--vermillion); }
+
+/* ── 결말 ─────────────────────────────────────── */
+.cl-ending {
+    width: min(94vw, 680px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    animation: clRise 0.4s ease;
+}
+.cl-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 26px 20px;
+    background: var(--paper);
+    border: 2px solid var(--vermillion);
+    box-shadow: 5px 5px 0 rgba(210, 67, 46, 0.22);
+}
+.cl-card-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.3em;
+    color: var(--ink-soft);
+}
+.cl-card-title {
+    font-family: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    font-weight: 800;
+    color: var(--vermillion);
+    letter-spacing: 0.04em;
+}
+.cl-card-sub {
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    text-align: center;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .cl-stage { padding: 20px 10px; }
+    .cl-trace { padding-left: 34px; }
+}

@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 111,
+        name: 'Cleave',
+        subtitle: '띄어 읽기가 가르는 이야기',
+        description: '글자 사이를 띄우는 그 한 칸이 뜻을 바꾸고 이야기를 가르는 띄어쓰기 분기 서사',
+        link: '/cleave',
+        active: true,
+        startDate: '2026-11-06',
+        endDate: '',
+        category: '실험/언어',
+        isProduction: false, // 실험용
+        thumbnail: '✎'
+    },
+    {
         id: 110,
         name: 'Tell',
         subtitle: '읽히는 손버릇 (독심 기계)',
