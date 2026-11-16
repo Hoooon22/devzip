@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 112,
+        name: 'Palp',
+        subtitle: '두 점을 하나로 느끼는 살갗',
+        description: '닿은 두 점이 하나로 느껴지는 거리를 부위별로 재보는 촉각 2점 식별 한계',
+        link: '/palp',
+        active: true,
+        startDate: '2026-11-16',
+        endDate: '',
+        category: '실험/감각',
+        isProduction: false, // 실험용
+        thumbnail: '⌖'
+    },
+    {
         id: 111,
         name: 'Cleave',
         subtitle: '띄어 읽기가 가르는 이야기',

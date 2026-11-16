@@ -1,0 +1,341 @@
+/* PALP — 두 점을 하나로 느끼는 살갗.
+   톤: 의료 계측 카드 — 따뜻한 마닐라 종이(주조 60)에 먹빛 선·글자·프레임(보조 30),
+       신호는 오직 '둘로 느낀 순간'의 느낌 코어·한계 눈금·활성 부위에만 한 가지 코발트(강조 10).
+       60-30-10, 보라 그라데이션 없음.
+   핵심: --lit = clamp(0, (gap - thr)/4 + 0.5, 1) 한 줄이 경계(±2mm 밴드)를 만들고,
+         느낌 레이어/판정 글자가 그 값으로 교차 페이드한다. rAF·캔버스 없음. */
+
+.palp-wrap {
+    --paper: #ECE5D3;
+    --paper-2: #E2D9C2;
+    --skin: #E7DEC7;
+    --ink: #201F19;
+    --ink-soft: #595442;
+    --ink-dim: #9A927A;
+    --frame: #211F17;
+    --cobalt: #2B46E0;
+    --cobalt-2: #1B30B4;
+    --cobalt-soft: rgba(43, 70, 224, 0.14);
+
+    --mmpx: 6px; /* 1mm 당 화면 픽셀 — 반응형으로 조절 */
+    /* 하나(0) ↔ 둘(1) : 한계 기준 ±2mm 밴드. 경계 한가운데(gap=thr)에서 0.5(애매) */
+    --lit: clamp(0, calc((var(--gap) - var(--thr)) / 4 + 0.5), 1);
+
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 4px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(14px, 3vh, 26px);
+}
+
+[data-theme='dark'] .palp-wrap {
+    --paper: #14130C;
+    --paper-2: #1B1911;
+    --skin: #211E15;
+    --ink: #EAE3D0;
+    --ink-soft: #ADA488;
+    --ink-dim: #6B6450;
+    --frame: #EAE3D0;
+    --cobalt: #6E82FF;
+    --cobalt-2: #8A9BFF;
+    --cobalt-soft: rgba(110, 130, 255, 0.18);
+}
+
+/* ── 살갗 스트립 ───────────────────────────────── */
+.skin {
+    position: relative;
+    width: 100%;
+    height: clamp(116px, 26vw, 150px);
+    background:
+        radial-gradient(120% 140% at 50% 0%, rgba(0, 0, 0, 0.03), transparent 60%),
+        var(--skin);
+    border: 2px solid var(--frame);
+    border-radius: 6px;
+    box-shadow: 0 2px 0 var(--frame), inset 0 0 22px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    --half: calc(var(--gap) * var(--mmpx) / 2);
+}
+[data-theme='dark'] .skin { box-shadow: 0 2px 0 var(--frame), inset 0 0 22px rgba(0, 0, 0, 0.4); }
+
+.skin-tag {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    z-index: 6;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+}
+
+/* 살갗 중앙선(두 점이 놓이는 기준선) */
+.skin-base {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 58%;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--ink-dim) 0 5px, transparent 5px 10px);
+    opacity: 0.5;
+}
+
+/* 느낌: 하나 — 가운데 하나로 뭉친 소프트 코어 */
+.feel-one {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    width: clamp(46px, 13vw, 70px);
+    height: clamp(46px, 13vw, 70px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--cobalt) 0%, var(--cobalt-soft) 42%, transparent 70%);
+    opacity: calc(1 - var(--lit));
+    z-index: 2;
+}
+
+/* 느낌: 둘 — 각 프로브 자리에 또렷한 두 코어 */
+.feel-two {
+    position: absolute;
+    inset: 0;
+    opacity: var(--lit);
+    z-index: 3;
+}
+.fg {
+    position: absolute;
+    top: 58%;
+    width: clamp(20px, 6vw, 30px);
+    height: clamp(20px, 6vw, 30px);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--cobalt) 0%, var(--cobalt) 30%, var(--cobalt-soft) 55%, transparent 72%);
+}
+.fg-l { left: calc(50% - var(--half)); }
+.fg-r { left: calc(50% + var(--half)); }
+
+/* 실제로 닿은 두 점(프로브) — 늘 둘, 먹빛 링+십자. '닿은 건 둘' */
+.probe {
+    position: absolute;
+    top: 58%;
+    width: 15px;
+    height: 15px;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--frame);
+    border-radius: 50%;
+    background: transparent;
+    z-index: 5;
+}
+.probe::before,
+.probe::after {
+    content: '';
+    position: absolute;
+    background: var(--frame);
+}
+.probe::before { left: 50%; top: -5px; bottom: -5px; width: 1.5px; transform: translateX(-50%); }
+.probe::after { top: 50%; left: -5px; right: -5px; height: 1.5px; transform: translateY(-50%); }
+.probe-l { left: calc(50% - var(--half)); }
+.probe-r { left: calc(50% + var(--half)); }
+
+/* ── 판정 ───────────────────────────────── */
+.verdict {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+}
+.vd-stack {
+    display: grid;
+    place-items: center;
+}
+.vd {
+    grid-area: 1 / 1;
+    font-weight: 800;
+    font-size: clamp(26px, 7.5vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.vd-one { color: var(--ink); opacity: calc(1 - var(--lit)); }
+.vd-two { color: var(--cobalt); opacity: var(--lit); }
+
+.vd-sub {
+    font-size: clamp(11px, 2.6vw, 13px);
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+}
+.vd-sub b { color: var(--ink); font-weight: 700; }
+.vd-dot { margin: 0 7px; color: var(--ink-dim); }
+
+/* ── 캘리퍼(간격 슬라이더) + 눈금자 ───────────────────────────────── */
+.caliper {
+    width: 100%;
+    position: relative;
+}
+
+.ruler {
+    position: relative;
+    height: 30px;
+    margin-bottom: 4px;
+    background: var(--cobalt-soft); /* 한계 바깥 = '둘' 구역 */
+    border: 2px solid var(--frame);
+    border-radius: 5px;
+    overflow: hidden;
+}
+/* 0 ~ 한계: '하나' 구역 */
+.ruler-one {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: calc(var(--thr) / 50 * 100%);
+    background:
+        repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0 6px, transparent 6px 12px),
+        var(--paper-2);
+    border-right: 2px dashed var(--frame);
+}
+.rt {
+    position: absolute;
+    bottom: 3px;
+    transform: translateX(-50%);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-dim);
+}
+.rt-s { transform: translateX(2px); }
+.rt-e { transform: translateX(-100%); }
+
+/* 지금 간격 표식 */
+.ruler-gap {
+    position: absolute;
+    top: -2px; bottom: -2px;
+    left: calc(var(--gap) / 50 * 100%);
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--cobalt);
+    box-shadow: 0 0 0 2px var(--cobalt-soft);
+    z-index: 3;
+}
+
+/* 네이티브 range: 조작·접근성 담당, 손잡이만 보이게 */
+.cal-input {
+    position: relative;
+    width: 100%;
+    height: 34px;
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: grab;
+}
+.cal-input:active { cursor: grabbing; }
+.cal-input:focus-visible { outline: none; }
+.cal-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 30px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--paper), var(--paper-2));
+    border: 2px solid var(--frame);
+    box-shadow: 0 2px 0 var(--frame);
+    cursor: grab;
+    animation: palp-nudge 2.6s ease-in-out infinite;
+}
+.cal-input::-moz-range-thumb {
+    width: 18px;
+    height: 30px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--paper), var(--paper-2));
+    border: 2px solid var(--frame);
+    box-shadow: 0 2px 0 var(--frame);
+    cursor: grab;
+}
+.cal-input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--cobalt-soft), 0 2px 0 var(--frame); }
+.cal-input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--cobalt-soft); }
+.cal-input:hover::-webkit-slider-thumb,
+.cal-input:active::-webkit-slider-thumb { animation: none; }
+@keyframes palp-nudge {
+    0%, 86%, 100% { transform: translateX(0); }
+    90% { transform: translateX(-5px); }
+    94% { transform: translateX(5px); }
+}
+
+.cal-ends {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ink-dim);
+    text-transform: uppercase;
+    margin-top: -2px;
+}
+
+/* ── 부위 선택 ───────────────────────────────── */
+.regions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+.rg {
+    flex: 1 1 86px;
+    min-width: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 8px 10px;
+    background: var(--paper);
+    border: 2px solid var(--frame);
+    border-radius: 5px;
+    box-shadow: 0 2px 0 var(--frame);
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.12s ease;
+    font-family: inherit;
+}
+.rg:hover { transform: translateY(-1px); }
+.rg:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--frame); }
+.rg.on {
+    background: var(--cobalt);
+    border-color: var(--cobalt-2);
+}
+.rg-k {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+}
+.rg.on .rg-k { color: #fff; }
+[data-theme='dark'] .rg.on .rg-k { color: #0b0b16; }
+/* 막대 길이 = 그 부위의 2점 식별 한계 — 손끝은 짧고 등은 길다 */
+.rg-bar {
+    height: 6px;
+    width: calc(var(--w) * 100%);
+    min-width: 5px;
+    border-radius: 3px;
+    background: var(--ink-dim);
+}
+.rg.on .rg-bar { background: #fff; }
+[data-theme='dark'] .rg.on .rg-bar { background: #0b0b16; }
+
+/* ── 힌트 ───────────────────────────────── */
+.hint {
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+.hint .chev { color: var(--cobalt); animation: palp-fade 2s ease-in-out infinite; }
+@keyframes palp-fade { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+@media (max-width: 480px) {
+    .palp-wrap { --mmpx: 4.2px; }
+    .rg { flex: 1 1 44%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cal-input::-webkit-slider-thumb, .hint .chev { animation: none; }
+}
