@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 113,
+        name: 'Hush',
+        subtitle: '끓어오를수록 잦아드는 소리',
+        description: '끓기 직전이 가장 시끄럽고 팔팔 끓으면 조용해지는 물소리를 불로 만지는 음향 시뮬레이터',
+        link: '/hush',
+        active: true,
+        startDate: '2026-11-30',
+        endDate: '',
+        category: '실험/일상',
+        isProduction: false, // 실험용
+        thumbnail: '🫧'
+    },
+    {
         id: 112,
         name: 'Palp',
         subtitle: '두 점을 하나로 느끼는 살갗',

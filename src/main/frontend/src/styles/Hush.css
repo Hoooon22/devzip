@@ -1,0 +1,59 @@
+/* HUSH — 끓어오를수록 잦아드는 소리.
+   톤: 빈티지 법랑/에나멜 주방 — 따뜻한 크림 에나멜 지면(주조 60)에 흑연 먹빛 냄비 선·물·김(보조 30),
+       신호는 오직 불꽃과 '소리 고리'에만 한 가지 앰버 오렌지(강조 10). 60-30-10, 보라 그라데이션 없음.
+   화면엔 안내 문구·숫자가 없다 — 아래 불씨를 끌어올려 만지면 소리로 알게 된다. */
+
+.hush-wrap {
+    --enamel: #F3ECDD;
+    --enamel-2: #EAE2CF;
+    --enamel-edge: #D8D0BC;
+    --ink: #2B2A24;
+    --ink-soft: #6B6552;
+    --amber: #EC7A1E;
+
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 6px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hush-stage {
+    width: 100%;
+    height: clamp(380px, 62vh, 560px);
+    border-radius: 14px;
+    background:
+        radial-gradient(130% 90% at 50% 8%, var(--enamel) 0%, var(--enamel-2) 62%, var(--enamel-edge) 100%);
+    border: 1px solid var(--enamel-edge);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -18px 40px rgba(43, 42, 36, 0.06),
+        0 10px 30px rgba(43, 42, 36, 0.1);
+    overflow: hidden;
+    position: relative;
+    touch-action: none; /* 포인터 드래그로 불세기 조절 — 스크롤/제스처 가로채지 않게 */
+}
+
+.hush-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: ns-resize;
+}
+
+.lab-os[data-theme='dark'] .hush-wrap {
+    --enamel: #272A28;
+    --enamel-2: #20231F;
+    --enamel-edge: #14110C;
+    --ink: #E9E2D2;
+}
+
+.lab-os[data-theme='dark'] .hush-stage {
+    background:
+        radial-gradient(130% 90% at 50% 8%, var(--enamel) 0%, var(--enamel-2) 62%, var(--enamel-edge) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        inset 0 -18px 40px rgba(0, 0, 0, 0.3),
+        0 10px 30px rgba(0, 0, 0, 0.35);
+}

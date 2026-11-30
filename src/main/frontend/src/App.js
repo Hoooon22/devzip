@@ -126,6 +126,7 @@ import Waft from './pages/experiments/Waft';
 import Tell from './pages/experiments/Tell';
 import Cleave from './pages/experiments/Cleave';
 import Palp from './pages/experiments/Palp';
+import Hush from './pages/experiments/Hush';
 import ViewportMeta from './components/ViewportMeta';
 import RouteTracker from './components/traceboard/RouteTracker';
 import PresencePing from './components/PresencePing';
@@ -370,6 +371,7 @@ function App() {
         <Route path="/tell" element={<Tell />} />
         <Route path="/cleave" element={<Cleave />} />
         <Route path="/palp" element={<Palp />} />
+        <Route path="/hush" element={<Hush />} />
 
         {/* 자료실 페이지 */}
         <Route path="/library" element={<Library />} />
