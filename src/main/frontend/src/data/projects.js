@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 114,
+        name: 'Dwindle',
+        subtitle: '마지막 한 톨을 쥐면 지는 돌',
+        description: '번갈아 돌을 거둬가되 마지막 한 톨을 쥐면 지는 미제르 님 대결',
+        link: '/dwindle',
+        active: true,
+        startDate: '2026-12-07',
+        endDate: '',
+        category: '실험/규칙',
+        isProduction: false, // 실험용
+        thumbnail: '⚫'
+    },
+    {
         id: 113,
         name: 'Hush',
         subtitle: '끓어오를수록 잦아드는 소리',
