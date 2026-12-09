@@ -128,6 +128,7 @@ import Cleave from './pages/experiments/Cleave';
 import Palp from './pages/experiments/Palp';
 import Hush from './pages/experiments/Hush';
 import Dwindle from './pages/experiments/Dwindle';
+import Trapdoor from './pages/experiments/Trapdoor';
 import ViewportMeta from './components/ViewportMeta';
 import RouteTracker from './components/traceboard/RouteTracker';
 import PresencePing from './components/PresencePing';
@@ -374,6 +375,7 @@ function App() {
         <Route path="/palp" element={<Palp />} />
         <Route path="/hush" element={<Hush />} />
         <Route path="/dwindle" element={<Dwindle />} />
+        <Route path="/trapdoor" element={<Trapdoor />} />
 
         {/* 자료실 페이지 */}
         <Route path="/library" element={<Library />} />

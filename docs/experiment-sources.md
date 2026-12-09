@@ -11,6 +11,19 @@
 
 ---
 
+## 2026-12-09 / Trapdoor (`/trapdoor`)
+
+- **선정 주제**: 격자 암호의 비밀문 — 같은 2차원 격자를 짧고 반듯한 기저(비밀키)와 길고 비뚤어진 기저(공개키)로 걸어보며, 암호문(격자점+잡음)에서 가장 가까운 격자점을 찾는 해독(CVP)이 열쇠에 따라 얼마나 달라지는지 체험한다.
+- **선정 이유**: 12월 2일 보안 당국의 양자내성 암호 전환 가속 권고가 이번 주 기술 뉴스 상단에 올랐다. 특정 기관·기업이 아니라 그 이면의 보편 개념(왜 격자 문제가 양자 이후에도 어려운가)으로 일반화했고, 기저 선택·한 칸씩 이동·반올림 버튼이라는 손으로 만지는 퍼즐로 풀기 좋다. 기존 Qubit Lab(큐비트)·Merkle(해시 트리)·Steganos(은닉)·Deniable(부인 가능 암호)과 겹치지 않는다.
+- **검증**: node로 잡음 반경 2.2에서 5000회 — 비밀키 기저 Babai 반올림 100% 정답, 공개키 기저 반올림 약 23~28% 정답(빗나가면 평균 약 11칸 밖). 두 기저 행렬식은 모두 29로 같은 격자임을 확인. 페이지 문구("네 번에 세 번꼴로 빗나감")를 이 수치에 맞췄다.
+- **기반 자료**:
+  - [NSA Urges Faster Post-Quantum Migration — eWeek](https://www.eweek.com/news/nsa-post-quantum-cryptography-migration/)
+  - [NSA raised urgency on PQC migration — Entrust](https://www.entrust.com/blog/2026/12/nsa-raised-urgency-pqc-migration-what-orgs-should-do)
+  - [NSA advises immediate acceleration of PQC transition — Quantum Computing Report](https://quantumcomputingreport.com/nsa-advises-immediate-acceleration-of-post-quantum-cryptography-transition-ahead-of-2027-cnsa-2-0-procurement-mandate/)
+  - [This Week in Tech: AI Heads to Orbit and the NSA Pushes for Quantum-Safe Encryption — TechRepublic](https://www.techrepublic.com/article/this-week-in-tech-ai-heads-to-orbit-and-the-nsa-pushes-for-quantum-safe-encryption/)
+
+---
+
 ## 2026-09-03 / Denominator (`/denominator`)
 
 - **선정 주제**: 지표 정의 — 인구를 고정해 두고 분자에 누구를 넣을지, 분모에 누구를 남길지만 고쳐 쓰며 같은 데이터에서 나오는 값이 어디까지 벌어지는지 관찰한다. 24개월 추이를 함께 그려 정의에 따라 수준뿐 아니라 추세의 방향까지 뒤집히는 지점을 본다.

@@ -3,6 +3,16 @@
 // name/subtitle/link/date/category/icon 은 data/projects.js 의 해당 카드와 값을 맞춘다.
 const labOrigins = [
     {
+        name: 'Trapdoor',
+        subtitle: '격자 비밀문 (양자내성 암호)',
+        link: '/trapdoor',
+        date: '2026-12-09',
+        category: '실험/보안',
+        icon: '🔐',
+        origin: '12월 초 보안 당국이 양자내성 암호(PQC)로의 전환을 서두르라는 권고를 내며 "지금 수확해두고 나중에 해독한다(harvest now, decrypt later)"는 경고가 다시 화제가 됐다. 그런데 정작 대체 암호의 바탕인 "격자 문제"가 왜 어려운지는 잘 알려져 있지 않다는 궁금증이 계기 — 같은 격자를 반듯한 기저(비밀키)와 비뚤어진 기저(공개키)로 직접 걸어보며, 비밀키로는 좌표 반올림 한 번에 풀리고 공개키로는 길을 잃는 "비밀문(trapdoor)"의 감각을 2차원 장난감으로 체험하게 했다.',
+        tags: ['양자내성 암호', '격자 CVP', 'Babai 반올림'],
+    },
+    {
         name: 'Dwindle',
         subtitle: '마지막 한 톨을 쥐면 지는 돌',
         link: '/dwindle',

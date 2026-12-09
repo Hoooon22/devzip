@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 115,
+        name: 'Trapdoor',
+        subtitle: '격자 비밀문 (양자내성 암호)',
+        description: '같은 격자를 반듯한 비밀키와 비뚤어진 공개키로 풀어보는 해독 퍼즐',
+        link: '/trapdoor',
+        active: true,
+        startDate: '2026-12-09',
+        endDate: '',
+        category: '실험/보안',
+        isProduction: false, // 실험용
+        thumbnail: '🔐'
+    },
+    {
         id: 114,
         name: 'Dwindle',
         subtitle: '마지막 한 톨을 쥐면 지는 돌',
