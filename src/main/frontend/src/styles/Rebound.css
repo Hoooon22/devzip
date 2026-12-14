@@ -1,0 +1,227 @@
+/* REBOUND — 복고 완구/부도옹 톤 (60 상아 판지 · 30 세피아 · 10 주홍).
+   LabShell 안에 놓이는 본문 스타일. 캔버스는 자체 완구 팔레트로 그린다. */
+
+.rb-wrap {
+    --rb-paper: #efe6d3;
+    --rb-paper2: #f6efe0;
+    --rb-ink: #2e2620;
+    --rb-ink-soft: #8a7a62;
+    --rb-red: #d8452e;
+    --rb-line: rgba(46, 38, 32, 0.16);
+
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+/* ── 무대 ── */
+.rb-stage {
+    width: 100%;
+    max-width: 420px;
+    background: var(--rb-paper);
+    background-image:
+        radial-gradient(circle at 30% 18%, var(--rb-paper2), transparent 60%),
+        radial-gradient(circle at 78% 88%, rgba(216, 69, 46, 0.06), transparent 55%);
+    border: 2px solid var(--rb-ink);
+    border-radius: 14px;
+    box-shadow: 6px 7px 0 rgba(46, 38, 32, 0.18);
+    padding: 16px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.rb-pips {
+    display: flex;
+    gap: 9px;
+    margin-top: 2px;
+}
+
+.rb-pip {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--rb-ink);
+    background: transparent;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.rb-pip.on {
+    background: var(--rb-red);
+    border-color: var(--rb-red);
+    transform: scale(1.12);
+}
+
+.rb-canvas {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 360 / 440;
+    touch-action: none;
+    cursor: grab;
+    display: block;
+    border-radius: 10px;
+}
+
+.rb-canvas:active {
+    cursor: grabbing;
+}
+
+.rb-hint {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--rb-ink-soft);
+    text-align: center;
+    min-height: 1.2em;
+}
+
+/* ── 버튼 (화면당 최대 1개) ── */
+.rb-btn {
+    appearance: none;
+    border: 2px solid var(--rb-ink);
+    background: var(--rb-red);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 9px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(46, 38, 32, 0.25);
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.rb-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 rgba(46, 38, 32, 0.25); }
+.rb-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(46, 38, 32, 0.25); }
+
+.rb-ghost {
+    background: transparent;
+    color: var(--rb-ink);
+    box-shadow: none;
+    padding: 6px 18px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.rb-ghost:hover { background: rgba(46, 38, 32, 0.06); transform: none; box-shadow: none; }
+.rb-ghost:active { transform: translate(1px, 1px); box-shadow: none; }
+
+/* ── 결과 ── */
+.rb-result {
+    width: 100%;
+    max-width: 420px;
+    background: var(--rb-paper2);
+    border: 2px solid var(--rb-ink);
+    border-radius: 14px;
+    box-shadow: 6px 7px 0 rgba(46, 38, 32, 0.18);
+    padding: 22px 22px 24px;
+    text-align: center;
+    animation: rb-pop 0.4s cubic-bezier(0.22, 1.2, 0.4, 1) both;
+}
+
+@keyframes rb-pop {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
+
+.rb-r-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    color: var(--rb-red);
+    border: 1.5px solid var(--rb-red);
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+
+.rb-r-name {
+    margin: 12px 0 6px;
+    font-size: 2.2rem;
+    letter-spacing: 0.06em;
+    color: var(--rb-ink);
+}
+
+.rb-r-line {
+    margin: 0 0 10px;
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--rb-ink);
+}
+
+.rb-r-b {
+    margin: 0 auto 18px;
+    max-width: 34ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--rb-ink-soft);
+}
+
+.rb-axes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 auto 20px;
+    max-width: 320px;
+}
+
+.rb-axis {
+    display: grid;
+    grid-template-columns: 64px 1fr 64px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--rb-ink-soft);
+}
+
+.rb-axis .on { color: var(--rb-red); font-weight: 700; }
+
+.rb-ax-bar {
+    position: relative;
+    height: 4px;
+    background: var(--rb-line);
+    border-radius: 999px;
+}
+
+.rb-ax-bar i {
+    position: absolute;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--rb-red);
+    border: 2px solid var(--rb-paper2);
+    box-shadow: 0 0 0 1.5px var(--rb-red);
+    transform: translate(-50%, -50%);
+    transition: left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── 설명 ── */
+.rb-read {
+    width: 100%;
+    max-width: 640px;
+    margin-top: 6px;
+    line-height: 1.72;
+    color: var(--lab-fg, #e9e4da);
+}
+
+.rb-read h3 {
+    margin: 0 0 10px;
+    font-size: 1.04rem;
+    letter-spacing: 0.02em;
+}
+
+.rb-read p { margin: 0 0 12px; font-size: 0.92rem; }
+.rb-read b { font-weight: 700; }
+
+.rb-disc {
+    font-size: 0.82rem !important;
+    opacity: 0.72;
+}
+
+@media (max-width: 480px) {
+    .rb-r-name { font-size: 1.9rem; }
+    .rb-stage { padding: 14px 12px 18px; }
+}

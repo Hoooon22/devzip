@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 116,
+        name: 'Rebound',
+        subtitle: '넘어뜨려도 다시 서는 오뚝이',
+        description: '오뚝이를 밀었다 놓는 손버릇(세기·리듬)으로 네 유형을 가르는 성향 테스트',
+        link: '/rebound',
+        active: true,
+        startDate: '2026-12-14',
+        endDate: '',
+        category: '실험/성향',
+        isProduction: false, // 실험용
+        thumbnail: '🪆'
+    },
+    {
         id: 115,
         name: 'Trapdoor',
         subtitle: '격자 비밀문 (양자내성 암호)',
