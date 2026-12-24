@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 117,
+        name: 'Tactus',
+        subtitle: '손으로 찾는 박자 (탭 템포)',
+        description: '머릿속 박자를 두드리면 BPM과 흔들리는 진자로 보여주는 탭 템포 메트로놈',
+        link: '/tactus',
+        active: true,
+        startDate: '2026-12-24',
+        endDate: '',
+        category: '실험/감각',
+        isProduction: false, // 실험용
+        thumbnail: '🕰'
+    },
+    {
         id: 116,
         name: 'Rebound',
         subtitle: '넘어뜨려도 다시 서는 오뚝이',

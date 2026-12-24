@@ -1,0 +1,254 @@
+/* TACTUS — 앤티크 기계식 메트로놈 톤 (60 호두/흑단 · 30 황동·상아 · 10 박자 앰버).
+   LabShell 안에 놓이는 본문. 메트로놈 몸통/진자는 SVG, 색은 자체 팔레트. */
+
+.tc-wrap {
+    --tc-wood: #2a1d12;
+    --tc-wood-2: #3a2817;
+    --tc-wood-edge: #140d07;
+    --tc-brass: #c99a4e;
+    --tc-brass-hi: #e7c884;
+    --tc-ivory: #ece0c6;
+    --tc-ivory-soft: #b7a884;
+    --tc-amber: #ef9a37;
+
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ── 무대(두드리는 영역) — 버튼이지만 패널처럼 보이게 ── */
+.tc-stage {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 2px solid var(--tc-wood-edge);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 360px;
+    padding: 14px;
+    position: relative;
+    cursor: pointer;
+    touch-action: manipulation;
+    background:
+        radial-gradient(circle at 50% 14%, rgba(239, 154, 55, 0.08), transparent 60%),
+        linear-gradient(160deg, var(--tc-wood-2), var(--tc-wood));
+    box-shadow: 6px 7px 0 rgba(10, 7, 3, 0.4), inset 0 1px 0 rgba(231, 200, 132, 0.12);
+    transition: transform 0.06s ease;
+}
+
+.tc-stage:active {
+    transform: translateY(2px);
+}
+
+.tc-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 몸통(호두나무 피라미드) */
+.tc-body {
+    fill: #4a3320;
+    stroke: var(--tc-wood-edge);
+    stroke-width: 2;
+}
+
+.tc-body-face {
+    fill: #5a3f28;
+    stroke: var(--tc-wood-edge);
+    stroke-width: 1.2;
+    opacity: 0.9;
+}
+
+.tc-base {
+    fill: #3a2817;
+    stroke: var(--tc-wood-edge);
+    stroke-width: 2;
+}
+
+/* 눈금(상아) */
+.tc-scale line {
+    stroke: var(--tc-ivory-soft);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.72;
+}
+
+/* 진자 */
+.tc-arm {
+    stroke: var(--tc-brass);
+    stroke-width: 3.4;
+    stroke-linecap: round;
+}
+
+.tc-tip {
+    fill: var(--tc-brass-hi);
+}
+
+.tc-weight {
+    fill: var(--tc-brass);
+    stroke: var(--tc-brass-hi);
+    stroke-width: 1.4;
+}
+
+.tc-weight-line {
+    stroke: var(--tc-wood-edge);
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+.tc-bob-glow {
+    fill: var(--tc-amber);
+}
+
+.tc-pivot {
+    fill: var(--tc-brass-hi);
+    stroke: var(--tc-wood-edge);
+    stroke-width: 1.6;
+}
+
+/* 양끝 박 램프 */
+.tc-lamp {
+    fill: var(--tc-amber);
+}
+
+/* 두드림 안내 */
+.tc-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    color: var(--tc-ivory);
+    font-size: 0.82rem;
+    letter-spacing: 0.22em;
+    opacity: 0.66;
+    pointer-events: none;
+    animation: tc-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes tc-blink {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.8; }
+}
+
+/* ── 판독부 ── */
+.tc-readout {
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.tc-empty {
+    margin: 0;
+    color: var(--tc-ivory-soft);
+    font-size: 0.95rem;
+}
+
+.tc-bpm {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.tc-bpm-n {
+    font-size: 3.4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--tc-amber);
+    letter-spacing: 0.01em;
+}
+
+.tc-bpm-u {
+    font-size: 1rem;
+    color: var(--tc-ivory-soft);
+    letter-spacing: 0.14em;
+}
+
+.tc-mark {
+    margin: 2px 0 0;
+    font-size: 1.1rem;
+    color: var(--tc-ivory);
+}
+
+.tc-mark b {
+    color: var(--tc-brass-hi);
+    letter-spacing: 0.02em;
+}
+
+.tc-min {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--tc-ivory-soft);
+    opacity: 0.8;
+}
+
+/* 다시 버튼 */
+.tc-reset {
+    appearance: none;
+    border: 1.5px solid var(--tc-brass);
+    background: transparent;
+    color: var(--tc-brass-hi);
+    border-radius: 999px;
+    padding: 7px 22px;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tc-reset:hover {
+    background: var(--tc-brass);
+    color: #1a120a;
+}
+
+/* ── 해설 ── */
+.tc-read {
+    width: 100%;
+    max-width: 620px;
+    margin-top: 6px;
+    padding: 16px 18px;
+    border: 1px solid rgba(201, 154, 78, 0.28);
+    border-radius: 12px;
+    background: rgba(42, 29, 18, 0.04);
+}
+
+.lab-os[data-theme='dark'] .tc-read {
+    background: rgba(201, 154, 78, 0.06);
+}
+
+.tc-read h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.tc-read p {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.tc-read p:last-child {
+    margin-bottom: 0;
+}
+
+.tc-disc {
+    font-size: 0.82rem !important;
+    opacity: 0.68;
+}
+
+@media (max-width: 480px) {
+    .tc-bpm-n {
+        font-size: 2.8rem;
+    }
+
+    .tc-read {
+        padding: 14px;
+    }
+}
