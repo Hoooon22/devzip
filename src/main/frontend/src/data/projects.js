@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 118,
+        name: 'Flourish',
+        subtitle: '획이 불꽃이 되는 새해 폭죽',
+        description: '밤하늘에 획을 그으면 그 궤적을 거슬러 올라 터지는 새해 불꽃 쏘아 올리기',
+        link: '/flourish',
+        active: true,
+        startDate: '2026-12-28',
+        endDate: '',
+        category: '실험/트렌드',
+        isProduction: false, // 실험용
+        thumbnail: '🎆'
+    },
+    {
         id: 117,
         name: 'Tactus',
         subtitle: '손으로 찾는 박자 (탭 템포)',

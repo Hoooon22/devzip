@@ -1,0 +1,256 @@
+/* FLOURISH — 금박 밤하늘 / 자정의 새해 연하장 톤.
+   색 3개: 밤 네이비(60 주조) · 뼈빛 회백(30 보조) · 금박 앰버(10 강조).
+   캔버스가 밤하늘·불꽃을 그리고, 둘레 UI는 아래 변수로만 칠한다. */
+
+.fl-wrap {
+    --fl-night: #0e1526;
+    --fl-night-2: #141f36;
+    --fl-bone: #d8cdb4;
+    --fl-bone-soft: #9a927e;
+    --fl-gold: #f0c04e;
+    --fl-gold-hi: #fff3d0;
+
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 18px 16px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ── HUD: 남은 폭죽 · 점수 ── */
+.fl-hud {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fl-shells {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.fl-pip {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1.3px solid var(--fl-bone-soft);
+    background: transparent;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fl-pip.on {
+    background: var(--fl-gold);
+    border-color: var(--fl-gold);
+    box-shadow: 0 0 6px rgba(240, 192, 78, 0.7);
+}
+
+.fl-score {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.fl-score-n {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--fl-gold);
+    line-height: 1;
+}
+
+.fl-score-u {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: var(--fl-bone-soft);
+}
+
+/* ── 무대(캔버스) ── */
+.fl-stage {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    border: 2px solid #070b14;
+    border-radius: 14px;
+    overflow: hidden;
+    background:
+        radial-gradient(130% 80% at 50% 110%, var(--fl-night-2), var(--fl-night) 70%);
+    box-shadow: 6px 7px 0 rgba(6, 9, 16, 0.4), inset 0 1px 0 rgba(216, 205, 180, 0.08);
+    line-height: 0;
+}
+
+.fl-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: none;             /* 포인터 궤적이 스크롤로 새지 않게 */
+    cursor: crosshair;
+}
+
+.fl-cue {
+    position: absolute;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    color: var(--fl-bone);
+    font-size: 0.82rem;
+    letter-spacing: 0.16em;
+    opacity: 0.7;
+    pointer-events: none;
+    animation: fl-blink 1.6s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+@keyframes fl-blink {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 0.82; }
+}
+
+/* 종료 오버레이 */
+.fl-over {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+    background: rgba(14, 21, 38, 0.72);
+    backdrop-filter: blur(2px);
+    padding: 20px;
+}
+
+.fl-over-txt {
+    margin: 0;
+    color: var(--fl-gold-hi);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-shadow: 0 0 12px rgba(240, 192, 78, 0.5);
+}
+
+.fl-over-sub {
+    margin: 0;
+    color: var(--fl-bone);
+    font-size: 0.86rem;
+    opacity: 0.9;
+}
+
+/* ── 판독부 ── */
+.fl-readout {
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.fl-empty {
+    margin: 0;
+    color: var(--fl-bone-soft);
+    font-size: 0.92rem;
+}
+
+.fl-last {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--fl-bone);
+}
+
+.fl-last b {
+    color: var(--fl-gold);
+    letter-spacing: 0.02em;
+}
+
+.fl-last.dud b {
+    color: var(--fl-bone-soft);
+}
+
+.fl-last.dud {
+    color: var(--fl-bone-soft);
+}
+
+/* ── 버튼 ── */
+.fl-btn {
+    appearance: none;
+    border: 1.5px solid var(--fl-gold);
+    background: var(--fl-gold);
+    color: #241a08;
+    border-radius: 999px;
+    padding: 8px 24px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: transform 0.08s ease, box-shadow 0.2s ease;
+    box-shadow: 0 0 14px rgba(240, 192, 78, 0.4);
+}
+
+.fl-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 18px rgba(240, 192, 78, 0.6);
+}
+
+.fl-btn.ghost {
+    background: transparent;
+    color: var(--fl-gold);
+    box-shadow: none;
+    padding: 6px 20px;
+    font-size: 0.86rem;
+    font-weight: 500;
+}
+
+.fl-btn.ghost:hover {
+    background: rgba(240, 192, 78, 0.12);
+    transform: none;
+}
+
+/* ── 해설 ── */
+.fl-read {
+    width: 100%;
+    max-width: 620px;
+    margin-top: 6px;
+    padding: 16px 18px;
+    border: 1px solid rgba(240, 192, 78, 0.26);
+    border-radius: 12px;
+    background: rgba(14, 21, 38, 0.04);
+}
+
+.lab-os[data-theme='dark'] .fl-read {
+    background: rgba(240, 192, 78, 0.06);
+}
+
+.fl-read h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+}
+
+.fl-read p {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.fl-read p:last-child {
+    margin-bottom: 0;
+}
+
+.fl-disc {
+    font-size: 0.82rem !important;
+    opacity: 0.68;
+}
+
+@media (max-width: 480px) {
+    .fl-over-txt {
+        font-size: 1.1rem;
+    }
+
+    .fl-read {
+        padding: 14px;
+    }
+}
