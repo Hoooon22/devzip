@@ -3,6 +3,16 @@
 // name/subtitle/link/date/category/icon 은 data/projects.js 의 해당 카드와 값을 맞춘다.
 const labOrigins = [
     {
+        name: 'Slosh',
+        subtitle: '출렁이는 적도 바다 (엘니뇨 재충전)',
+        link: '/slosh',
+        date: '2026-12-29',
+        category: '실험/시뮬레이션',
+        icon: '🌊',
+        origin: '연말 과학 결산 기사들이 올해의 큰 사건으로 한꺼번에 꼽은 것이 기록급 "슈퍼 엘니뇨"였다. 그런데 왜 어떤 해의 엘니뇨는 순하게 지나가고 어떤 해는 슈퍼로 자라는지, 같은 서풍 돌풍이 왜 매번 같은 결과를 내지 않는지가 궁금했다 — 적도 바다가 따뜻한 물을 "충전했다가 쓰는" 재충전 진동자를 장난감으로 만들어, 돌풍의 타이밍만으로 그 차이를 손으로 겪게 했다.',
+        tags: ['엘니뇨', '재충전 진동자', '서풍 돌풍'],
+    },
+    {
         name: 'Flourish',
         subtitle: '획이 불꽃이 되는 새해 폭죽',
         link: '/flourish',

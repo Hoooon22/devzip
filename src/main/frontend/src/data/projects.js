@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 119,
+        name: 'Slosh',
+        subtitle: '출렁이는 적도 바다 (엘니뇨 재충전)',
+        description: '바다가 따뜻한 물을 채웠을 때 서풍을 불어 슈퍼 엘니뇨를 일으키는 진동 실험',
+        link: '/slosh',
+        active: true,
+        startDate: '2026-12-29',
+        endDate: '',
+        category: '실험/시뮬레이션',
+        isProduction: false, // 실험용
+        thumbnail: '🌊'
+    },
+    {
         id: 118,
         name: 'Flourish',
         subtitle: '획이 불꽃이 되는 새해 폭죽',

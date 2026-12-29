@@ -132,6 +132,7 @@ import Trapdoor from './pages/experiments/Trapdoor';
 import Rebound from './pages/experiments/Rebound';
 import Tactus from './pages/experiments/Tactus';
 import Flourish from './pages/experiments/Flourish';
+import Slosh from './pages/experiments/Slosh';
 import ViewportMeta from './components/ViewportMeta';
 import RouteTracker from './components/traceboard/RouteTracker';
 import PresencePing from './components/PresencePing';
@@ -382,6 +383,7 @@ function App() {
         <Route path="/rebound" element={<Rebound />} />
         <Route path="/tactus" element={<Tactus />} />
         <Route path="/flourish" element={<Flourish />} />
+        <Route path="/slosh" element={<Slosh />} />
 
         {/* 자료실 페이지 */}
         <Route path="/library" element={<Library />} />

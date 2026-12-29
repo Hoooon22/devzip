@@ -11,6 +11,19 @@
 
 ---
 
+## 2026-12-29 / Slosh (`/slosh`)
+
+- **선정 주제**: 엘니뇨 재충전 진동자 — 적도 태평양의 수온 편차(T)와 열저장량(h)이 약 4년 주기로 출렁이는 장난감 모델에 서풍 돌풍(켈빈파)을 직접 불어넣어, 슈퍼 엘니뇨(+2.0°C)가 언제 만들어지는지 체험한다.
+- **선정 이유**: 연말 과학 결산에서 기록급 "슈퍼 엘니뇨"가 올해의 큰 사건으로 꼽혔다. 특정 피해 지역·사건이 아니라 보편 메커니즘(바다가 따뜻한 물을 충전했다가 쓰는 출렁임)으로 일반화했고, 돌풍 타이밍을 맞추는 미니 게임으로 풀기 좋다. 기존 Thermal(열 확산)·Swelter(열대야)·Criticality/TippingPoint(임계)와 겹치지 않는다.
+- **검증**: node로 2000회 × 10년 — 재충전(h>0.2)·막 데워질 때(T>0)만 돌풍을 불면 91%가 평균 3.6번 만에 슈퍼 도달, 방전된 바다(h<−0.2)에서만 불면 0%, 2개월마다 쉬지 않고 불면 18%(바다가 방전돼 꺼짐). 돌풍 없이 자연 출렁임만으로는 +2.0°C에 사실상 닿지 않음(표준편차 약 0.5°C). 페이지 문구를 이 결론에 맞췄다.
+- **기반 자료**:
+  - [The Ten Most Significant Science Stories of 2026 — Smithsonian](https://www.smithsonianmag.com/science-nature/the-ten-most-significant-science-stories-of-2026-180990079/)
+  - [You Asked: What Exactly Is a Super El Niño? — Columbia Climate School](https://news.climate.columbia.edu/2026/06/09/you-asked-what-exactly-is-a-super-el-nino/)
+  - [Super El Niño is here. What's so super about it? — NPR/KUOW](https://www.kuow.org/npr-news/2026-10-05/super-el-nino-is-here-whats-so-super-about-it)
+  - [El Niño explainer — Carbon Brief](https://interactive.carbonbrief.org/el-nino-explainer/)
+
+---
+
 ## 2026-12-09 / Trapdoor (`/trapdoor`)
 
 - **선정 주제**: 격자 암호의 비밀문 — 같은 2차원 격자를 짧고 반듯한 기저(비밀키)와 길고 비뚤어진 기저(공개키)로 걸어보며, 암호문(격자점+잡음)에서 가장 가까운 격자점을 찾는 해독(CVP)이 열쇠에 따라 얼마나 달라지는지 체험한다.
