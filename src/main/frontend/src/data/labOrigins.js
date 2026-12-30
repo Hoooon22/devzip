@@ -3,6 +3,16 @@
 // name/subtitle/link/date/category/icon 은 data/projects.js 의 해당 카드와 값을 맞춘다.
 const labOrigins = [
     {
+        name: 'Firstlight',
+        subtitle: '새해 첫 해돋이 선',
+        link: '/firstlight',
+        date: '2026-12-30',
+        category: '실험/시뮬레이션',
+        icon: '🌅',
+        origin: '새해를 이틀 앞두고 해돋이 명소와 일출 시각표 기사가 쏟아졌다. 그런데 표를 보니 더 동쪽인 호미곶보다 남쪽의 간절곶이 먼저였다 — "동쪽이 먼저"라는 직관이 왜 틀리는지 궁금했다. 같은 순간 해가 뜨는 점을 이은 선이 계절마다 기운다는 걸, 선을 직접 밀어 보고 날짜·높이를 바꿔 순위가 뒤집히는 것으로 확인하게 했다.',
+        tags: ['해돋이 선', '균시차·적위', '고도와 수평선'],
+    },
+    {
         name: 'Slosh',
         subtitle: '출렁이는 적도 바다 (엘니뇨 재충전)',
         link: '/slosh',

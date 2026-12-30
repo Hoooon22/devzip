@@ -1,0 +1,176 @@
+/* FIRSTLIGHT — 새해 첫 해돋이 선.
+   톤: 동트기 직전의 관측 일지 — 새벽 남색 지면 위에 뼈빛 글자, 두꺼운 테두리와 딱딱한 그림자.
+   색 배분 60-30-10: 새벽 남색(주조: 지면·밤바다) · 뼈빛(보조: 글자·테두리·밝은 쪽 바다와 땅) ·
+   감빛 주황(강조: 해돋이 선·불 켜진 지점·실행 버튼). 그라데이션 없음. */
+
+.fli-wrap {
+    --night: #121a30;
+    --night-2: #1d2946;
+    --bone: #ebe4d2;
+    --bone-2: #cfc6ac;
+    --bone-soft: rgba(235, 228, 210, 0.62);
+    --bone-faint: rgba(235, 228, 210, 0.18);
+    --sun: #f2582a;
+
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px 16px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--night);
+    color: var(--bone);
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+.fli-back {
+    align-self: flex-start;
+    color: var(--bone);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--bone);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.fli-mission,
+.fli-note {
+    border: 2px solid var(--bone);
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+.fli-mission em { font-style: normal; color: var(--sun); font-weight: 700; }
+.fli-mission b,
+.fli-note b { margin-right: 6px; background: var(--bone); color: var(--night); padding: 1px 6px; }
+.fli-note { color: var(--bone-soft); }
+
+.fli-board,
+.fli-panel {
+    border: 3px solid var(--bone);
+    box-shadow: 5px 5px 0 var(--bone-2);
+    background: var(--night);
+}
+
+.fli-clock {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 8px 12px;
+    border-bottom: 3px solid var(--bone);
+}
+.fli-date { font-size: 0.85rem; color: var(--bone-soft); }
+.fli-time { font-size: 2rem; font-weight: 800; color: var(--sun); line-height: 1; }
+.fli-unit { font-size: 0.75rem; color: var(--bone-soft); }
+
+.fli-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+    touch-action: manipulation;
+}
+.fli-sea { fill: var(--night); }
+.fli-land { fill: var(--night-2); stroke: var(--bone-faint); stroke-width: 1.5; }
+.fli-sea-lit { fill: var(--bone); }
+.fli-land-lit { fill: var(--bone-2); stroke: var(--night); stroke-width: 1.5; }
+.fli-line { fill: none; stroke: var(--sun); stroke-width: 4; }
+
+.fli-spot circle,
+.fli-spot polygon { fill: var(--night); stroke: var(--bone); stroke-width: 2; }
+.fli-spot text,
+.fli-pin text {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--bone);
+    paint-order: stroke;
+    stroke: var(--night);
+    stroke-width: 3px;
+}
+.fli-spot.is-lit circle,
+.fli-spot.is-lit polygon { fill: var(--sun); stroke: var(--night); }
+.fli-spot.is-lit text,
+.fli-pin.is-lit text { fill: var(--night); stroke: var(--bone); }
+
+.fli-pin rect { fill: none; stroke: var(--bone); stroke-width: 2.5; }
+.fli-pin.is-lit rect { fill: var(--sun); stroke: var(--night); }
+
+.fli-cap {
+    margin: 0;
+    padding: 8px 12px;
+    border-top: 3px solid var(--bone);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--bone-soft);
+}
+
+.fli-panel {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.fli-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.fli-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 2px solid var(--bone);
+    background: var(--night);
+    color: var(--bone);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.fli-btn.is-on { background: var(--bone); color: var(--night); }
+.fli-btn.fli-go { background: var(--sun); border-color: var(--sun); color: var(--night); }
+
+.fli-slider {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.85rem;
+}
+.fli-slider input { width: 100%; min-height: 44px; accent-color: var(--sun); }
+
+.fli-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 0.85rem;
+}
+.fli-check input { width: 20px; height: 20px; accent-color: var(--sun); }
+
+.fli-verdict { margin: 0; font-size: 0.9rem; line-height: 1.6; }
+.fli-verdict em { font-style: normal; color: var(--sun); font-weight: 700; }
+
+.fli-rank {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: fli;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+}
+.fli-rank li {
+    counter-increment: fli;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border: 2px solid var(--bone-faint);
+    font-size: 0.85rem;
+}
+.fli-rank-name::before { content: counter(fli) '. '; color: var(--bone-soft); }
+.fli-rank li.is-pin { border-style: dashed; border-color: var(--bone); }
+.fli-rank li.is-lit { background: var(--bone); color: var(--night); border-color: var(--bone); }
+.fli-rank li.is-lit .fli-rank-name::before { color: var(--night); }
+.fli-rank li.is-lit .fli-rank-time { color: var(--sun); font-weight: 800; }
+
+@media (min-width: 768px) {
+    .fli-rank { grid-template-columns: 1fr 1fr; }
+}

@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 120,
+        name: 'Firstlight',
+        subtitle: '새해 첫 해돋이 선',
+        description: '계절마다 기우는 해돋이 선을 밀어 누가 먼저 해를 보는지 겨루는 지도 실험',
+        link: '/firstlight',
+        active: true,
+        startDate: '2026-12-30',
+        endDate: '',
+        category: '실험/시뮬레이션',
+        isProduction: false, // 실험용
+        thumbnail: '🌅'
+    },
+    {
         id: 119,
         name: 'Slosh',
         subtitle: '출렁이는 적도 바다 (엘니뇨 재충전)',
