@@ -1,5 +1,18 @@
 const projects = [
     {
+        id: 121,
+        name: 'Toll',
+        subtitle: '종소리의 맥놀이 (어긋난 대칭)',
+        description: '종에 쇳덩이를 붙여 대칭을 깨고 소리가 숨 쉬게 만드는 타종 실험',
+        link: '/toll',
+        active: true,
+        startDate: '2026-12-31',
+        endDate: '',
+        category: '실험/시뮬레이션',
+        isProduction: false, // 실험용
+        thumbnail: '🔔'
+    },
+    {
         id: 120,
         name: 'Firstlight',
         subtitle: '새해 첫 해돋이 선',

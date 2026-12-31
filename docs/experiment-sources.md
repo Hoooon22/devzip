@@ -11,6 +11,20 @@
 
 ---
 
+## 2026-12-31 / Toll (`/toll`)
+
+- **선정 주제**: 종소리의 맥놀이 — 위에서 본 종 테두리에 작은 쇳덩이를 붙여 대칭을 깨고, 치는 자리와 듣는 자리를 옮겨 가며 소리가 커졌다 작아지는 주기와 깊이를 직접 듣고 본다.
+- **선정 이유**: 제야의 타종 소식이 12월 31일 뉴스를 채웠다. 특정 행사·종이 아니라 "완벽한 대칭이 깨져야 소리가 맴돈다"는 보편 음향 원리로 일반화했다. 기존 Tactus(박자)·Hush(끓는 소리)·Timbre(소리 취향)·Sync(동기화)와 겹치지 않는다.
+- **검증**: node로 갈라짐 근사식을 정확한 2×2 고유값 계산과 대조해 1% 이내 일치(0.12 / 0.1198Hz, 0.36 / 0.3584Hz). 90° 간격 3개 → 주기 2.8초, 45° 간격 2개 → 갈라짐 0(상쇄), 낮은 음의 배 자리를 치면 깊이 0%. 실제 종의 값이 아니라 200Hz 장난감 종의 값이다.
+- **기반 자료** (논문은 검색 결과의 요약으로만 확인했고 원문은 읽지 않음):
+  - [2027년 붉은 양의 해…보신각 '제야의 종' 타종행사 — 머니투데이](https://www.mt.co.kr/policy/2026/12/27/2026122710534848067)
+  - [성덕대왕신종의 맥놀이 지도 — Korea Science](https://koreascience.kr/article/CFKO200225121649632.page?lang=ko)
+  - [범종 맥놀이 관련 논문 — Korea Science](https://koreascience.or.kr/article/JAKO200311921888913.page?lang=ko)
+  - [The leap second is being retired in 2027 — HWBusters](https://hwbusters.com/news/the-leap-second-is-being-retired-in-2027-and-nobody-will-have-to-test-a-59-second-minute/) — 후보 키워드 수집
+  - [2026년 밈 총정리 — 이투데이](https://www.etoday.co.kr/news/view/2664143) — 후보 키워드 수집
+
+---
+
 ## 2026-12-30 / Firstlight (`/firstlight`)
 
 - **선정 주제**: 해돋이 선(일출 터미네이터)의 계절별 기울기 — 같은 순간 해가 뜨는 점을 이은 선을 한반도 약도 위에서 직접 밀어 보고, 날짜·고도를 바꿔 "누가 먼저 해를 보는가" 순위가 뒤집히는 것을 체험한다.

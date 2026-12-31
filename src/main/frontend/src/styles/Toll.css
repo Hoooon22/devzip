@@ -1,0 +1,108 @@
+/* TOLL — 종소리의 맥놀이.
+   톤: 녹청 낀 청동 종과 탁본 — 평평한 면, 두꺼운 먹선.
+   색 배분 60-30-10: 옅은 녹청(주조: 지면) · 먹빛 청동(보조: 테두리·글자·종) · 단청 주홍(강조: 당목·쇳덩이·타종). 그라데이션 없음. */
+
+.tol-wrap {
+    --patina: #c3d2c6;
+    --patina-2: #dbe4da;
+    --bronze: #26302a;
+    --bronze-2: #55685c;
+    --red: #bf3419;
+
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 12px 16px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--patina);
+    color: var(--bronze);
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+.tol-back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--bronze);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--bronze);
+}
+
+.tol-mission { margin: 0; font-size: 1rem; }
+
+.tol-stage { display: grid; gap: 16px; }
+
+.tol-board { border: 3px solid var(--bronze); background: var(--patina-2); }
+
+.tol-bell { display: block; width: 100%; max-width: 480px; margin: 0 auto; height: auto; user-select: none; }
+.tol-track { fill: none; stroke: var(--bronze-2); stroke-width: 1; stroke-dasharray: 2 6; }
+.tol-rim { fill: var(--patina); stroke: var(--bronze); stroke-width: 11; stroke-linejoin: round; }
+.tol-node { stroke: var(--bronze); stroke-width: 2; }
+.tol-node.is-high { stroke-dasharray: 7 6; }
+
+.tol-touch { fill: transparent; }
+.tol-slot { cursor: pointer; outline: none; }
+.tol-dot { fill: var(--patina-2); }
+.tol-slot rect { fill: var(--red); stroke: var(--patina-2); stroke-width: 2; }
+.tol-slot:hover .tol-touch,
+.tol-slot:focus-visible .tol-touch { stroke: var(--red); stroke-width: 2; }
+
+.tol-handle { cursor: grab; touch-action: none; }
+.tol-handle:active { cursor: grabbing; }
+.tol-handle.is-hammer rect { fill: var(--red); stroke: var(--bronze); stroke-width: 2.5; }
+.tol-handle.is-ear circle:not(.tol-touch) { fill: var(--bronze); }
+.tol-handle text { fill: var(--patina-2); font-size: 14px; font-weight: 700; }
+.tol-count { fill: var(--bronze); font-size: 15px; font-weight: 700; }
+
+.tol-side { display: flex; flex-direction: column; gap: 12px; }
+
+.tol-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 3px solid var(--bronze);
+    border-radius: 0;
+    background: var(--patina-2);
+    color: var(--bronze);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.tol-btn:disabled { opacity: 0.45; cursor: default; }
+.tol-btn.tol-go { min-height: 64px; background: var(--red); color: #fff; font-size: 1.25rem; }
+.tol-btn.tol-go:active { transform: translateY(2px); }
+.tol-btn:focus-visible { outline: 3px solid var(--bronze); outline-offset: 3px; }
+
+.tol-slider { display: flex; flex-direction: column; font-size: 0.95rem; }
+.tol-slider input { width: 100%; min-height: 44px; accent-color: var(--bronze); }
+.tol-check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 0.95rem; }
+.tol-check input { width: 20px; height: 20px; accent-color: var(--bronze); }
+.tol-hint { margin: 0; font-size: 0.9rem; }
+
+.tol-graph { display: block; width: 100%; height: auto; }
+.tol-env { fill: var(--bronze); }
+.tol-play { stroke: var(--red); stroke-width: 3; }
+.tol-axis {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 12px;
+    border-top: 3px solid var(--bronze);
+    font-size: 0.8rem;
+}
+.tol-verdict { margin: 0; padding: 4px 12px 12px; min-height: 3.2em; font-weight: 700; }
+
+.tol-goals { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--bronze); }
+.tol-goals li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--bronze-2); }
+.tol-mark { flex: none; font-weight: 700; color: var(--bronze-2); }
+.tol-goals li.is-done .tol-mark { color: var(--red); }
+
+.tol-note { max-width: 65ch; }
+.tol-note h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.tol-note p { margin: 0 0 10px; }
+
+@media (min-width: 768px) {
+    .tol-stage { grid-template-columns: minmax(0, 1fr) 280px; align-items: start; }
+}

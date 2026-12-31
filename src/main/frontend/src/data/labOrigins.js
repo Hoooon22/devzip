@@ -3,6 +3,16 @@
 // name/subtitle/link/date/category/icon 은 data/projects.js 의 해당 카드와 값을 맞춘다.
 const labOrigins = [
     {
+        name: 'Toll',
+        subtitle: '종소리의 맥놀이 (어긋난 대칭)',
+        link: '/toll',
+        date: '2026-12-31',
+        category: '실험/시뮬레이션',
+        icon: '🔔',
+        origin: '한 해의 마지막 날, 뉴스는 온통 제야의 타종 소식이었다. 그런데 범종 소리는 왜 곧게 사그라들지 않고 웅웅 맴도는지 궁금해 찾아보니, 종이 완벽한 원이 아니라 미세하게 어긋나 있어서라고 했다. 쇳덩이를 붙여 직접 대칭을 깨 보고, 때로는 더 붙였는데 맥놀이가 사라지는 순간까지 귀로 확인하게 했다.',
+        tags: ['맥놀이', '비대칭과 음 갈라짐', '마디와 치는 자리'],
+    },
+    {
         name: 'Firstlight',
         subtitle: '새해 첫 해돋이 선',
         link: '/firstlight',
